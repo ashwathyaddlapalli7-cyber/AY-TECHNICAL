@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AY TECHNICAL | Owner: Ashwath Yaddlapalli</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS (for professional styling) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0f172a; /* Dark Slate */
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 5px;
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            border-color: #3b82f6;
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    background-clip: text;              /* standard */
+    -webkit-background-clip: text;      /* Chrome/Safari */
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    
+    }
+
+
+        /* Hero Animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .hero-animate {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Modal Styles */
+        #contactModal {
+            transition: opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-card border-b-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold tracking-wider text-white">AY <span class="gradient-text">TECHNICAL</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#services" class="hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium">Services</a>
+                        <a href="#pricing" class="hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium">Memberships</a>
+                        <a href="#contact" onclick="openModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium transition">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="relative pt-32 pb-20 sm:pt-40 sm:pb-24 overflow-hidden">
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+            <h1 class="text-4xl tracking-tight font-extrabold text-white sm:text-5xl md:text-6xl">
+                Digital Solutions by <br>
+                <span class="gradient-text">AY TECHNICAL</span>
+            </h1>
+            <p class="mt-3 max-w-md mx-auto text-base text-gray-400 sm:text-lg md:mt-5 md:text-xl md:max-w-3xl">
+                Owner: <strong>Ashwath Yaddlapalli</strong>
+            </p>
+            <p class="mt-2 text-gray-500">Premium Editing, Development, and Design Services at unbeatable prices.</p>
+            <div class="mt-10 max-w-sm mx-auto sm:max-w-none sm:flex sm:justify-center">
+                <div class="space-y-4 sm:space-y-0 sm:mx-auto sm:inline-grid sm:grid-cols-2 sm:gap-5">
+                    <a href="#services" class="flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-blue-700 bg-white hover:bg-gray-50 md:py-4 md:text-lg md:px-10">
+                        View Services
+                    </a>
+                    <button onclick="openModal()" class="flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 md:py-4 md:text-lg md:px-10 w-full">
+                        Get Service Now
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Background Elements -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
+            <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+            <div class="absolute top-1/3 right-1/4 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <div id="services" class="py-12 bg-gray-900 bg-opacity-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-base text-blue-400 font-semibold tracking-wide uppercase">Our Capabilities</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-white sm:text-4xl">
+                    Professional Services
+                </p>
+            </div>
+
+            <div class="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                
+                <!-- Video Editing -->
+                <div class="glass-card rounded-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="flex-shrink-0 bg-blue-600 rounded-md p-3">
+                            <i class="fas fa-video text-white text-xl"></i>
+                        </div>
+                        <h3 class="ml-4 text-xl font-bold text-white">Video Editing</h3>
+                    </div>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex justify-between"><span>Per Video</span> <span class="text-blue-400 font-bold">₹100-150</span></li>
+                        <li class="flex justify-between"><span>Reels/Shorts</span> <span class="text-blue-400 font-bold">₹50-70</span></li>
+                    </ul>
+                    <button onclick="openModal()" class="mt-4 w-full bg-transparent border border-blue-500 text-blue-400 hover:bg-blue-600 hover:text-white py-2 rounded transition">Order Now</button>
+                </div>
+
+                <!-- Graphic Design -->
+                <div class="glass-card rounded-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="flex-shrink-0 bg-purple-600 rounded-md p-3">
+                            <i class="fas fa-paint-brush text-white text-xl"></i>
+                        </div>
+                        <h3 class="ml-4 text-xl font-bold text-white">Graphic Design</h3>
+                    </div>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex justify-between"><span>Thumbnail</span> <span class="text-purple-400 font-bold">₹60</span></li>
+                        <li class="flex justify-between"><span>Logo Design</span> <span class="text-purple-400 font-bold">₹50-70</span></li>
+                        <li class="flex justify-between"><span>Ad/Poster (.jpg)</span> <span class="text-purple-400 font-bold">₹50-70</span></li>
+                        <li class="flex justify-between"><span>Bio Creation</span> <span class="text-purple-400 font-bold">₹30</span></li>
+                    </ul>
+                    <button onclick="openModal()" class="mt-4 w-full bg-transparent border border-purple-500 text-purple-400 hover:bg-purple-600 hover:text-white py-2 rounded transition">Order Now</button>
+                </div>
+
+                <!-- Image Services -->
+                <div class="glass-card rounded-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="flex-shrink-0 bg-pink-600 rounded-md p-3">
+                            <i class="fas fa-image text-white text-xl"></i>
+                        </div>
+                        <h3 class="ml-4 text-xl font-bold text-white">Image Editing & Generation</h3>
+                    </div>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex justify-between"><span>Image Editing</span> <span class="text-pink-400 font-bold">₹30</span></li>
+                        <li class="flex justify-between"><span>Image Generation</span> <span class="text-pink-400 font-bold">₹50</span></li>
+                    </ul>
+                    <button onclick="openModal()" class="mt-4 w-full bg-transparent border border-pink-500 text-pink-400 hover:bg-pink-600 hover:text-white py-2 rounded transition">Order Now</button>
+                </div>
+
+                <!-- Documents -->
+                <div class="glass-card rounded-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="flex-shrink-0 bg-green-600 rounded-md p-3">
+                            <i class="fas fa-file-alt text-white text-xl"></i>
+                        </div>
+                        <h3 class="ml-4 text-xl font-bold text-white">Documents</h3>
+                    </div>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex justify-between"><span>Typing (per page)</span> <span class="text-green-400 font-bold">₹20</span></li>
+                        <li class="flex justify-between"><span>Transcription</span> <span class="text-green-400 font-bold">₹30</span></li>
+                    </ul>
+                    <button onclick="openModal()" class="mt-4 w-full bg-transparent border border-green-500 text-green-400 hover:bg-green-600 hover:text-white py-2 rounded transition">Order Now</button>
+                </div>
+
+                <!-- App Development -->
+                <div class="glass-card rounded-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="flex-shrink-0 bg-orange-600 rounded-md p-3">
+                            <i class="fab fa-android text-white text-xl"></i>
+                        </div>
+                        <h3 class="ml-4 text-xl font-bold text-white">App Development</h3>
+                    </div>
+                    <p class="text-gray-300 mb-2">Custom Android Applications (.apk)</p>
+                    <div class="text-2xl font-bold text-orange-400 mb-4">₹600 - ₹1200</div>
+                    <p class="text-xs text-gray-500 mb-4">*Price depends on app complexity</p>
+                    <button onclick="openModal()" class="w-full bg-transparent border border-orange-500 text-orange-400 hover:bg-orange-600 hover:text-white py-2 rounded transition">Order Now</button>
+                </div>
+
+                <!-- Web Development (Redirect) -->
+                <a href="https://creative-tech-hub.odoo.com" target="_blank" class="glass-card rounded-lg p-6 border-2 border-blue-500 cursor-pointer group hover:bg-blue-900 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-blue-600 opacity-0 group-hover:opacity-10 transition duration-300"></div>
+                    <div class="flex items-center mb-4">
+                        <div class="flex-shrink-0 bg-blue-500 group-hover:bg-blue-400 rounded-md p-3 transition">
+                            <i class="fas fa-globe text-white text-xl"></i>
+                        </div>
+                        <h3 class="ml-4 text-xl font-bold text-white group-hover:text-blue-300">Web Development</h3>
+                    </div>
+                    <p class="text-gray-300 group-hover:text-white">Click to visit our dedicated web development partner.</p>
+                    <div class="mt-6 flex items-center text-blue-400 group-hover:text-white font-bold">
+                        Visit Creative Tech Hub <i class="fas fa-arrow-right ml-2"></i>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Membership Section -->
+    <div id="pricing" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold text-white sm:text-4xl">
+                    Memberships
+                </h2>
+                <p class="mt-4 text-xl text-gray-400">
+                    Unlock massive discounts and premium support.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                
+                <!-- Basic -->
+                <div class="glass-card p-6 rounded-lg text-center flex flex-col">
+                    <h3 class="text-lg font-medium text-gray-300">Normal / Basic</h3>
+                    <div class="mt-4 text-3xl font-bold text-white">₹0</div>
+                    <p class="mt-2 text-sm text-gray-400">Standard Pricing</p>
+                    <ul class="mt-6 space-y-2 text-sm text-left flex-grow">
+                        <li class="text-gray-400"><i class="fas fa-check text-green-500 mr-2"></i>Pay per service</li>
+                    </ul>
+                </div>
+
+                <!-- Advance -->
+                <div class="glass-card p-6 rounded-lg text-center flex flex-col border-t-4 border-blue-500">
+                    <h3 class="text-lg font-medium text-blue-400">Advance</h3>
+                    <div class="mt-4 text-3xl font-bold text-white">₹100</div>
+                    <p class="mt-2 text-sm text-gray-400">Valid: 2 Days</p>
+                    <ul class="mt-6 space-y-2 text-sm text-left flex-grow">
+                        <li class="text-gray-300"><i class="fas fa-check text-blue-500 mr-2"></i><span class="font-bold text-white">50% Discount</span> on all services</li>
+                    </ul>
+                    <button onclick="openModal()" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded text-sm">Join</button>
+                </div>
+
+                <!-- Pro -->
+                <div class="glass-card p-6 rounded-lg text-center flex flex-col border-t-4 border-purple-500 transform scale-105 bg-gray-800 z-10">
+                    <h3 class="text-lg font-bold text-purple-400">Pro</h3>
+                    <div class="mt-4 text-3xl font-bold text-white">₹250</div>
+                    <p class="mt-2 text-sm text-gray-400">Valid: 1 Month</p>
+                    <ul class="mt-6 space-y-2 text-sm text-left flex-grow">
+                        <li class="text-gray-300"><i class="fas fa-check text-purple-500 mr-2"></i><span class="font-bold text-white">60% Discount</span></li>
+                        <li class="text-gray-300"><i class="fas fa-check text-purple-500 mr-2"></i>24x7 Support</li>
+                    </ul>
+                    <button onclick="openModal()" class="mt-4 bg-purple-600 hover:bg-purple-700 text-white py-2 rounded text-sm">Join</button>
+                </div>
+
+                <!-- Pro Max -->
+                <div class="glass-card p-6 rounded-lg text-center flex flex-col border-t-4 border-pink-500">
+                    <h3 class="text-lg font-medium text-pink-400">Pro Max</h3>
+                    <div class="mt-4 text-3xl font-bold text-white">₹500</div>
+                    <p class="mt-2 text-sm text-gray-400">Valid: 3 Months</p>
+                    <ul class="mt-6 space-y-2 text-sm text-left flex-grow">
+                        <li class="text-gray-300"><i class="fas fa-check text-pink-500 mr-2"></i><span class="font-bold text-white">60% Discount</span></li>
+                        <li class="text-gray-300"><i class="fas fa-check text-pink-500 mr-2"></i>24x7 Support</li>
+                    </ul>
+                    <button onclick="openModal()" class="mt-4 bg-pink-600 hover:bg-pink-700 text-white py-2 rounded text-sm">Join</button>
+                </div>
+
+                <!-- Premium -->
+                <div class="glass-card p-6 rounded-lg text-center flex flex-col border-t-4 border-yellow-500 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-yellow-500 text-black text-xs font-bold px-2 py-1 rounded-bl">BEST</div>
+                    <h3 class="text-lg font-medium text-yellow-400">Premium</h3>
+                    <div class="mt-4 text-3xl font-bold text-white">₹1000</div>
+                    <p class="mt-2 text-sm text-gray-400">Valid: 365 Days</p>
+                    <ul class="mt-6 space-y-2 text-sm text-left flex-grow">
+                        <li class="text-gray-300"><i class="fas fa-check text-yellow-500 mr-2"></i><span class="font-bold text-white">80% Discount</span></li>
+                        <li class="text-gray-300"><i class="fas fa-check text-yellow-500 mr-2"></i>24x7 Priority Support</li>
+                    </ul>
+                    <button onclick="openModal()" class="mt-4 bg-yellow-600 hover:bg-yellow-700 text-white py-2 rounded text-sm">Join</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto py-12 px-4 overflow-hidden sm:px-6 lg:px-8">
+            <div class="text-center">
+                <p class="text-2xl font-bold text-white mb-4">AY TECHNICAL</p>
+                <p class="text-gray-400">Innovating your digital presence.</p>
+                <div class="mt-6 flex justify-center space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-gray-300">
+                        <span class="sr-only">WhatsApp</span>
+                        <i class="fab fa-whatsapp text-2xl"></i>
+                    </a>
+                </div>
+                <p class="mt-8 text-center text-base text-gray-500">
+                    &copy; 2026 AY Technical. Owner: Ashwath Yaddlapalli. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <!-- Background overlay -->
+            <div class="fixed inset-0 bg-gray-900 bg-opacity-75 transition-opacity" aria-hidden="true" onclick="closeModal()"></div>
+
+            <!-- Modal Panel -->
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div class="inline-block align-bottom bg-gray-800 rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full border border-gray-700">
+                <div class="bg-gray-800 px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                    <div class="sm:flex sm:items-start">
+                        <div class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-green-100 sm:mx-0 sm:h-10 sm:w-10">
+                            <i class="fab fa-whatsapp text-green-600 text-lg"></i>
+                        </div>
+                        <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
+                            <h3 class="text-lg leading-6 font-medium text-white" id="modal-title">
+                                Get Service Now
+                            </h3>
+                            <div class="mt-2">
+                                <p class="text-sm text-gray-300">
+                                    Please contact us directly to proceed.
+                                </p>
+                                <p class="text-xl font-bold text-white mt-2 border-2 border-dashed border-gray-600 p-2 rounded bg-gray-900">
+                                    +91 7008281180
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-700 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                    <a href="https://wa.me/7008281180" target="_blank" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-green-600 text-base font-medium text-white hover:bg-green-700 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm">
+                        Chat on WhatsApp
+                    </a>
+                    <button type="button" onclick="closeModal()" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-500 shadow-sm px-4 py-2 bg-transparent text-base font-medium text-gray-300 hover:text-white hover:bg-gray-600 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal Logic
+        function openModal() {
+            const modal = document.getElementById('contactModal');
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('contactModal');
+            modal.classList.add('hidden');
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
